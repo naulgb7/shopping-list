@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://www.googleapis.com https://oauth2.googleapis.com https://generativelanguage.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>買い物リスト</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="買い物">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+  <h1>買い物リスト</h1>
+  <button class="link" id="syncBtn" type="button"><span id="syncText">読み込み中</span></button>
+  <button class="link" id="setBtn" type="button" aria-expanded="false" aria-controls="settings">設定</button>
+</header>
+
+<section id="settings" class="panel" hidden>
+  <h2>設定</h2>
+  <p id="authLine"></p>
+  <div class="row"><button class="btn" id="signInBtn" type="button">Googleに接続</button><button class="btn ghost" id="signOutBtn" type="button">接続を切る</button></div>
+  <label for="keyIn" class="lbl">Gemini APIキー(価格調査に使う。この端末だけに保存)</label>
+  <div class="row"><input id="keyIn" type="password" autocomplete="off" placeholder="AIza で始まるキー"><button class="btn" id="keySave" type="button">保存</button></div>
+  <p class="note" id="keyNote"></p>
+  <p class="note">リストはGoogleドライブの「買い物リスト」フォルダに保存し、PCとiPhoneで同じものを使います。価格調査ではGeminiに品物名と店名だけを送ります。</p>
+  <p class="note" id="ver"></p>
+</section>
+
+<form id="addForm" class="add" autocomplete="off">
+  <label class="lbl" for="storeIn">店(分かれば)</label>
+  <div class="field"><input id="storeIn" list="stores" placeholder="例: コーナン"><button class="mic" type="button" data-for="storeIn" aria-label="店を声で入力" hidden>声</button></div>
+  <datalist id="stores"></datalist>
+  <label class="lbl" for="nameIn">買う物(「、」で区切ると複数)</label>
+  <div class="field"><input id="nameIn" placeholder="例: 電球、牛乳" enterkeyhint="done"><button class="mic" type="button" data-for="nameIn" aria-label="買う物を声で入力" hidden>声</button></div>
+  <button class="btn add-btn" type="submit">追加して価格を調べる</button>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</form>
+
+<main>
+  <ul class="list" id="openList"></ul>
+  <p class="empty" id="empty" hidden>買う物はありません</p>
+  <div class="done-head" id="doneHead" hidden><h2>購入済み</h2><button class="link" id="clearDone" type="button">購入済みを消す</button></div>
+  <ul class="list done" id="doneList"></ul>
+</main>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
